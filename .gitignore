@@ -25,3 +25,6 @@ Thumbs.db
 /.vscode/
 *.swp
 *.swo
+
+# Runtime logs written by the app
+/logs/
