@@ -128,36 +128,3 @@ footer { padding: 30px max(28px, calc((100% - 1104px) / 2)); border-top: 1px sol
   .section-heading h2 { font-size: 25px; }
   .join-banner { padding: 24px; }
 }
-
-/* 7. Part 3 additions: messages, seat picker, admin tables */
-.notice { padding: 12px 16px; margin: 0 0 24px; border-left: 3px solid var(--primary); border-radius: 4px; background: #edf4ef; color: var(--primary-dark); font-size: 14px; }
-.notice.error { border-color: #a33a2a; background: #f9e9e5; color: #7c2418; }
-.notice.success { border-color: var(--primary); background: #e3f1e6; }
-.form-panel .notice { margin-bottom: 18px; }
-.check { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-weight: normal; }
-.check input { width: auto; margin: 0; }
-.link-button { padding: 0; border: 0; background: none; color: var(--primary); font-weight: normal; text-decoration: underline; text-underline-offset: 4px; }
-.link-button:hover { background: none; color: var(--primary-dark); }
-.logout-form { margin: 0; padding: 9px 14px; }
-button.secondary { background: #fff; color: var(--primary-dark); }
-button.secondary:hover { background: #edf4ef; }
-fieldset { margin: 0 0 18px; padding: 0; border: 0; }
-legend { margin-bottom: 12px; font-size: 14px; font-weight: bold; }
-.seat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
-.seat { position: relative; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 8px 4px; border: 1px solid #bfcfc5; border-radius: 8px; background: #fff; font-weight: normal; text-align: center; cursor: pointer; }
-.seat input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
-.seat span { font-size: 16px; font-weight: bold; line-height: 1.2; }
-.seat small { font-size: 11px; color: var(--muted); }
-.seat:hover { border-color: var(--primary); }
-.seat:has(input:checked) { border: 2px solid var(--primary); background: #e1edc2; }
-.seat:has(input:focus-visible) { outline: 3px solid #72996b; outline-offset: 2px; }
-.seat.taken { background: #e9ece9; border-style: dashed; color: #7b8883; cursor: not-allowed; }
-.seat-legend { font-size: 13px; }
-.row-actions { display: flex; align-items: center; gap: 14px; }
-.row-actions form { margin: 0; }
-.panel ul { padding-left: 20px; color: var(--muted); }
-small { color: var(--muted); }
-.account-links .logout-form { padding: 9px 14px; }
-@media (max-width: 650px) { .stats { grid-template-columns: 1fr; } }
-@media (min-width: 651px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-main > p.notice { max-width: none; margin-bottom: 20px; }
