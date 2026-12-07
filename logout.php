@@ -1,0 +1,14 @@
+<?php
+require_once 'includes/bootstrap.php';
+if (is_post()) {
+    csrf_check();
+    $_SESSION = [];
+    if (ini_get('session.use_cookies')) {
+        $p = session_get_cookie_params();
+        setcookie(session_name(), '', ['expires' => time() - 3600, 'path' => $p['path'], 'httponly' => true, 'samesite' => 'Lax']);
+    }
+    session_destroy();
+    session_start();
+    flash('success', 'You are logged out.');
+}
+redirect('index.php');
