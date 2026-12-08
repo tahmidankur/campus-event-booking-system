@@ -2,7 +2,7 @@
 include 'includes/db.php';
 include 'includes/admin-only.php';   // administrators only
 
-// Part 3 (teammate): load the categories and venues tables into the drop-downs
+// Part 3 (Shikhar): load the categories and venues tables into the drop-downs
 // (category_id, venue_id) and INSERT into events with created_by = $_SESSION['user_email'].
 $pageTitle = 'Create Event';
 include 'includes/header.php';

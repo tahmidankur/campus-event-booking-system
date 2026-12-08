@@ -41,7 +41,7 @@ include 'includes/header.php';
         </aside>
       </section>
 
-      <!-- Part 3 (teammate): show the latest rows from the announcements table here. -->
+      <!-- Part 3 (Shikhar): show the latest rows from the announcements table here. -->
 
       <section aria-labelledby="discover-heading">
         <div class="section-heading"><div><p class="eyebrow">Something for everyone</p><h2 id="discover-heading">Find your kind of event</h2></div><a href="events.php">View all events →</a></div>

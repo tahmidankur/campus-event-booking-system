@@ -1,7 +1,7 @@
 <?php
 include 'includes/db.php';
 
-// Part 3 (teammate): save this form into the contact_messages table
+// Part 3 (Shikhar): save this form into the contact_messages table
 // (change action="#" to action="contact.php"; created_by = the user's email, or 'guest').
 // Also update the FAQ answer that says bookings are stored in the browser.
 $pageTitle = 'Contact';

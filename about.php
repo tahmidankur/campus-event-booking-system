@@ -1,7 +1,7 @@
 <?php
 include 'includes/db.php';
 
-// Part 3 (teammate): update the "About this assignment" text for the PHP + MySQL version.
+// Part 3 (Shikhar): update the "About this assignment" text for the PHP + MySQL version.
 $pageTitle = 'About';
 include 'includes/header.php';
 ?>

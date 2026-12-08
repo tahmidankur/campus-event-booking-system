@@ -2,7 +2,7 @@
 include 'includes/db.php';
 include 'includes/admin-only.php';   // administrators only
 
-// Part 3 (teammate): fill the table with rows from the events table (JOIN venues),
+// Part 3 (Shikhar): fill the table with rows from the events table (JOIN venues),
 // plus edit/delete. Deleting an event also deletes its bookings and reviews (ON DELETE CASCADE).
 $pageTitle = 'Manage Events';
 include 'includes/header.php';

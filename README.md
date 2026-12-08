@@ -7,7 +7,7 @@ A web application where students browse campus events, book places, cancel booki
 | Part 1 | Project idea, page plan and design | Tahmid |
 | Part 2 | 15 responsive pages in HTML, CSS and JavaScript | Tahmid |
 | Part 3 | Database, PHP setup, sessions and cookies, student pages | Tanjim |
-| Part 3 | Administrator pages, settings, announcements, contact messages | _(teammate name)_ |
+| Part 3 | Administrator pages, settings, announcements, contact messages | Shikhar |
 
 **Test accounts** (created by the database file):
 
@@ -176,7 +176,7 @@ campus-event-booking-system/
 | `manage-events.php` | List, edit and delete events *(being connected)* | events, venues | admin |
 | `create-event.php` | Add an event *(being connected)* | events, categories, venues | admin |
 
-_Pages marked "being connected" are the administrator half of Part 3, built by our teammate. Admin pages for settings, categories, venues and announcements will be added there._
+_Pages marked "being connected" are the administrator half of Part 3, built by Shikhar. Admin pages for settings, categories, venues and announcements will be added there._
 
 ### Sessions and cookies
 

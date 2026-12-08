@@ -2,7 +2,7 @@
 include 'includes/db.php';
 include 'includes/admin-only.php';   // administrators only
 
-// Part 3 (teammate): replace the sample numbers with COUNT(*) queries, and the sample
+// Part 3 (Shikhar): replace the sample numbers with COUNT(*) queries, and the sample
 // rows with the latest bookings (JOIN users and events). Recent logins: login_history table.
 $pageTitle = 'Admin Dashboard';
 include 'includes/header.php';
