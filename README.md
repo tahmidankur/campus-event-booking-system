@@ -25,7 +25,8 @@ A web application where students browse campus events, book places, cancel booki
 3. **Database (Part 3).** We designed 10 tables and wrote them in one SQL file, `database/campus_events.sql`, together with sample data.
 4. **PHP pages (Part 3).** Every `.html` page became a `.php` page. The repeated header and footer moved into `includes/header.php` and `includes/footer.php`. The localStorage code was removed, and the pages now read and write the database using PHP's `mysqli` functions.
 5. **Sessions and cookies (Part 3).** Logging in stores the user in `$_SESSION`. Pages that need a login, and the admin pages, check the session first.
-6. **Testing.** Each page was tested in XAMPP: register, log in, search, book, cancel, review, profile, password reset, admin access and log out.
+6. **Admin pages (Part 3).** The administrator pages were connected to the database: a dashboard with live counts, events (create, edit, delete), categories, venues, announcements, the contact messages inbox and site settings. They share one admin menu (`includes/admin-nav.php`) and start with `includes/admin-only.php`.
+7. **Testing.** Each page was tested in XAMPP: register, log in, search, book, cancel, review, profile, password reset, admin access and log out.
 
 Every PHP page follows the same simple pattern:
 
@@ -150,7 +151,8 @@ campus-event-booking-system/
 │   ├── header.php             <head> and menu (changes when logged in)
 │   ├── footer.php             footer
 │   ├── login-required.php     sends visitors to login.php
-│   └── admin-only.php         sends non-admins to login.php
+│   ├── admin-only.php         sends non-admins to login.php
+│   └── admin-nav.php          menu shown on every admin page
 ├── assets/
 │   ├── styles.css             all styling
 │   └── app.js                 "Are you sure?" and password-match checks
@@ -171,12 +173,18 @@ campus-event-booking-system/
 | `profile.php` | Edit your details; see your last 5 logins | users, login_history | logged in |
 | `reset-password.php` | New password after confirming email and student ID | users | everyone |
 | `about.php` | About the project | none | everyone |
-| `contact.php` | Contact form *(being connected)* | contact_messages | everyone |
-| `admin.php` | Dashboard *(being connected)* | users, events, bookings, login_history | admin |
-| `manage-events.php` | List, edit and delete events *(being connected)* | events, venues | admin |
-| `create-event.php` | Add an event *(being connected)* | events, categories, venues | admin |
+| `contact.php` | Contact form | contact_messages | everyone |
+| `admin.php` | Dashboard: counts, recent bookings, recent logins | users, events, bookings, login_history | admin |
+| `manage-events.php` | List, edit and delete events | events, categories, venues, bookings | admin |
+| `create-event.php` | Add an event | events, categories, venues | admin |
+| `edit-event.php` | Change an event | events, categories, venues | admin |
+| `manage-categories.php` | List, add and delete categories | categories, events | admin |
+| `manage-venues.php` | List, add and delete venues | venues, events | admin |
+| `admin-announcements.php` | List, add and delete announcements (latest 3 shown on the home page) | announcements | admin |
+| `admin-messages.php` | Read and delete contact messages | contact_messages | admin |
+| `admin-settings.php` | Change and add site settings | admin_settings | admin |
 
-_Pages marked "being connected" are the administrator half of Part 3, built by Shikhar. Admin pages for settings, categories, venues and announcements will be added there._
+_The administrator pages (and the contact form and home-page announcements) were built by Shikhar._
 
 ### Sessions and cookies
 

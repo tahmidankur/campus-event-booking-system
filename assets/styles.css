@@ -137,3 +137,12 @@ footer { padding: 30px max(28px, calc((100% - 1104px) / 2)); border-top: 1px sol
   .section-heading h2 { font-size: 25px; }
   .join-banner { padding: 24px; }
 }
+
+/* Part 3: admin pages */
+.table-wrap .actions { flex-wrap: nowrap; gap: 14px; }
+.table-wrap .long-text { min-width: 260px; white-space: normal; }
+.inline-form { display: flex; gap: 10px; }
+.inline-form input { min-width: 180px; margin: 0; }
+.announcements { margin-bottom: 48px; }
+.announcements h3 { margin: 0 0 6px; }
+.announcements small { color: var(--muted); }

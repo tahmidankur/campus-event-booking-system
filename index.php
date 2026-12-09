@@ -41,7 +41,22 @@ include 'includes/header.php';
         </aside>
       </section>
 
-      <!-- Part 3 (Shikhar): show the latest rows from the announcements table here. -->
+      <?php
+      // Latest 3 announcements from the announcements table (added on admin-announcements.php).
+      $announcements = mysqli_query($conn, "SELECT * FROM announcements ORDER BY created_at DESC, id DESC LIMIT 3");
+      ?>
+      <?php if (mysqli_num_rows($announcements) > 0): ?>
+        <section class="announcements" aria-labelledby="news-heading">
+          <div class="section-heading"><div><p class="eyebrow">Campus news</p><h2 id="news-heading">Announcements</h2></div></div>
+          <?php while ($announcement = mysqli_fetch_assoc($announcements)): ?>
+            <article class="panel">
+              <h3><?php echo htmlspecialchars($announcement['title']); ?></h3>
+              <p><?php echo htmlspecialchars($announcement['message']); ?></p>
+              <small><?php echo date('j M Y', strtotime($announcement['created_at'])); ?></small>
+            </article>
+          <?php endwhile; ?>
+        </section>
+      <?php endif; ?>
 
       <section aria-labelledby="discover-heading">
         <div class="section-heading"><div><p class="eyebrow">Something for everyone</p><h2 id="discover-heading">Find your kind of event</h2></div><a href="events.php">View all events →</a></div>
