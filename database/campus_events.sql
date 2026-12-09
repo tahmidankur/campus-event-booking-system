@@ -173,19 +173,19 @@ INSERT INTO venues (name, capacity, created_by) VALUES
 INSERT INTO events (title, description, category_id, venue_id, event_date, event_time, capacity, created_by) VALUES
 ('Campus Innovation Summit',
  'Meet student innovators, explore research demonstrations, and join a discussion on building useful technology. Doors open 30 minutes before the session.',
- 1, 1, '2026-12-14', '10:00:00', 200, 'admin@campus.edu'),
+ 1, 1, DATE_ADD(CURDATE(), INTERVAL 14 DAY), '10:00:00', 200, 'admin@campus.edu'),
 ('Live Music Session',
  'Enjoy an evening of acoustic sets and performances by campus musicians. Bring your student ID and arrive 15 minutes before the show.',
- 2, 2, '2026-12-11', '18:00:00', 120, 'admin@campus.edu'),
+ 2, 2, DATE_ADD(CURDATE(), INTERVAL 7 DAY), '18:00:00', 120, 'admin@campus.edu'),
 ('Campus Social',
  'Meet other students through board games, conversation, and club introductions. All departments and year groups are welcome.',
- 3, 3, '2026-12-15', '16:00:00', 80, 'admin@campus.edu'),
+ 3, 3, DATE_ADD(CURDATE(), INTERVAL 21 DAY), '16:00:00', 80, 'admin@campus.edu'),
 ('Winter Sports Day',
  'Try football, badminton, and relay races with teams from every department. Sports clothing and water bottles recommended.',
- 4, 4, '2027-01-16', '09:00:00', 300, 'admin@campus.edu'),
+ 4, 4, DATE_ADD(CURDATE(), INTERVAL 35 DAY), '09:00:00', 300, 'admin@campus.edu'),
 ('Careers and Internships Fair',
  'Talk to employers offering internships and graduate roles. Bring a few copies of your CV.',
- 1, 1, '2027-01-22', '11:00:00', 250, 'admin@campus.edu');
+ 1, 1, DATE_ADD(CURDATE(), INTERVAL 49 DAY), '11:00:00', 250, 'admin@campus.edu');
 
 INSERT INTO bookings (user_id, event_id, tickets, status, created_by) VALUES
 (2, 2, 2, 'Confirmed', 'alex.morgan@campus.edu'),

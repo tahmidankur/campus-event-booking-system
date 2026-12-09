@@ -229,4 +229,4 @@ _The administrator pages (and the contact form and home-page announcements) were
 
 **Notes**
 - XAMPP cannot send emails, so the password reset page asks for the email *and* student ID instead of emailing a link.
-- The sample events are dated December 2026 to January 2027. Only events on or after today's date can be booked.
+- The sample events are created relative to the day you import the database (1 to 7 weeks ahead), so they can always be booked. Only events on or after today's date can be booked.
