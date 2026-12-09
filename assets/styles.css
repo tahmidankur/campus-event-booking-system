@@ -99,6 +99,15 @@ caption { padding: 14px; text-align: left; font-weight: bold; }
 #event-list h2 { margin-top: 18px; }
 #booking-confirmation > .panel { margin: 0; border: 0; padding: 0; }
 details { padding: 16px 0; border-bottom: 1px solid var(--border); }
+
+/* Part 3: remember-me checkbox, search button and event reviews */
+.checkbox-label { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; font-weight: normal; }
+.checkbox-label input { width: auto; margin: 0; }
+#search + button { margin-right: 16px; }
+.review { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.review p { margin: 4px 0; }
+.review small { color: var(--muted); }
+#reviews h3 { margin-top: 28px; }
 summary { cursor: pointer; font-weight: bold; }
 
 /* 6. Footer, keyboard access, and mobile layouts */
