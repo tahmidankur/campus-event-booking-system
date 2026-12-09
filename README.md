@@ -13,8 +13,8 @@ A web application where students browse campus events, book places, cancel booki
 
 | Role | Email | Password |
 |---|---|---|
-| Administrator | `admin@campus.edu` | `Admin@123` |
-| Student | `alex.morgan@campus.edu` | `Student@123` |
+| Administrator | `admin@tru.ca` | `Admin@123` |
+| Student | `student@mytru.ca` | `Student@123` |
 
 ---
 

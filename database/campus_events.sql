@@ -143,14 +143,14 @@ CREATE TABLE contact_messages (
 -- =============================================================
 -- Sample data
 -- Test accounts:
---   admin@campus.edu        password: Admin@123    (administrator)
---   alex.morgan@campus.edu  password: Student@123  (student)
+--   admin@tru.ca        password: Admin@123    (administrator)
+--   student@mytru.ca  password: Student@123  (student)
 -- =============================================================
 
 INSERT INTO users (full_name, email, password, student_id, department, role, created_by) VALUES
-('Site Administrator', 'admin@campus.edu',
+('Site Administrator', 'admin@tru.ca',
  '$2y$10$BLvFQbWQckAxBZeIhxe2w.EBRE0ToOJ35IWgkUX7sl8haK6c1vTze', NULL, 'Student Services', 'admin', 'system'),
-('Alex Morgan', 'alex.morgan@campus.edu',
+('Alex Morgan', 'student@mytru.ca',
  '$2y$10$84TgIZN1L0PWizIztUUqTem0r3ulg8sE.O5ge13DdDSTxspIeMHiK', '20261024', 'Computer Science', 'student', 'system');
 
 INSERT INTO admin_settings (setting_name, setting_value, created_by) VALUES
@@ -173,34 +173,34 @@ INSERT INTO venues (name, capacity, created_by) VALUES
 INSERT INTO events (title, description, category_id, venue_id, event_date, event_time, capacity, created_by) VALUES
 ('Campus Innovation Summit',
  'Meet student innovators, explore research demonstrations, and join a discussion on building useful technology. Doors open 30 minutes before the session.',
- 1, 1, DATE_ADD(CURDATE(), INTERVAL 14 DAY), '10:00:00', 200, 'admin@campus.edu'),
+ 1, 1, DATE_ADD(CURDATE(), INTERVAL 14 DAY), '10:00:00', 200, 'admin@tru.ca'),
 ('Live Music Session',
  'Enjoy an evening of acoustic sets and performances by campus musicians. Bring your student ID and arrive 15 minutes before the show.',
- 2, 2, DATE_ADD(CURDATE(), INTERVAL 7 DAY), '18:00:00', 120, 'admin@campus.edu'),
+ 2, 2, DATE_ADD(CURDATE(), INTERVAL 7 DAY), '18:00:00', 120, 'admin@tru.ca'),
 ('Campus Social',
  'Meet other students through board games, conversation, and club introductions. All departments and year groups are welcome.',
- 3, 3, DATE_ADD(CURDATE(), INTERVAL 21 DAY), '16:00:00', 80, 'admin@campus.edu'),
+ 3, 3, DATE_ADD(CURDATE(), INTERVAL 21 DAY), '16:00:00', 80, 'admin@tru.ca'),
 ('Winter Sports Day',
  'Try football, badminton, and relay races with teams from every department. Sports clothing and water bottles recommended.',
- 4, 4, DATE_ADD(CURDATE(), INTERVAL 35 DAY), '09:00:00', 300, 'admin@campus.edu'),
+ 4, 4, DATE_ADD(CURDATE(), INTERVAL 35 DAY), '09:00:00', 300, 'admin@tru.ca'),
 ('Careers and Internships Fair',
  'Talk to employers offering internships and graduate roles. Bring a few copies of your CV.',
- 1, 1, DATE_ADD(CURDATE(), INTERVAL 49 DAY), '11:00:00', 250, 'admin@campus.edu');
+ 1, 1, DATE_ADD(CURDATE(), INTERVAL 49 DAY), '11:00:00', 250, 'admin@tru.ca');
 
 INSERT INTO bookings (user_id, event_id, tickets, status, created_by) VALUES
-(2, 2, 2, 'Confirmed', 'alex.morgan@campus.edu'),
-(2, 1, 1, 'Confirmed', 'alex.morgan@campus.edu');
+(2, 2, 2, 'Confirmed', 'student@mytru.ca'),
+(2, 1, 1, 'Confirmed', 'student@mytru.ca');
 
 INSERT INTO event_reviews (event_id, user_id, rating, comment, created_by) VALUES
-(2, 2, 5, 'Looking forward to it - last year''s session was brilliant.', 'alex.morgan@campus.edu');
+(2, 2, 5, 'Looking forward to it - last year''s session was brilliant.', 'student@mytru.ca');
 
 INSERT INTO login_history (user_id, ip_address, created_by) VALUES
-(1, '127.0.0.1', 'admin@campus.edu'),
-(2, '127.0.0.1', 'alex.morgan@campus.edu');
+(1, '127.0.0.1', 'admin@tru.ca'),
+(2, '127.0.0.1', 'student@mytru.ca');
 
 INSERT INTO announcements (title, message, created_by) VALUES
-('Welcome to Campus Events', 'Create an account to book your place at upcoming campus events.', 'admin@campus.edu'),
-('Winter Sports Day', 'Registration for Winter Sports Day is now open. Places are limited.', 'admin@campus.edu');
+('Welcome to Campus Events', 'Create an account to book your place at upcoming campus events.', 'admin@tru.ca'),
+('Winter Sports Day', 'Registration for Winter Sports Day is now open. Places are limited.', 'admin@tru.ca');
 
 INSERT INTO contact_messages (full_name, email, subject, message, created_by) VALUES
 ('Jordan Lee', 'jordan.lee@campus.edu', 'Event information', 'Is the Live Music Session suitable for first-year students?', 'guest');
