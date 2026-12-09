@@ -156,7 +156,7 @@ INSERT INTO users (full_name, email, password, student_id, department, role, cre
 INSERT INTO admin_settings (setting_name, setting_value, created_by) VALUES
 ('site_name', 'Campus Events', 'system'),
 ('max_tickets_per_booking', '4', 'system'),
-('contact_email', 'events@campus.edu', 'system');
+('contact_email', 'events@tru.ca', 'system');
 
 INSERT INTO categories (name, created_by) VALUES
 ('Academic', 'system'),
@@ -203,4 +203,4 @@ INSERT INTO announcements (title, message, created_by) VALUES
 ('Winter Sports Day', 'Registration for Winter Sports Day is now open. Places are limited.', 'admin@tru.ca');
 
 INSERT INTO contact_messages (full_name, email, subject, message, created_by) VALUES
-('Jordan Lee', 'jordan.lee@campus.edu', 'Event information', 'Is the Live Music Session suitable for first-year students?', 'guest');
+('Jordan Lee', 'jordan.lee@mytru.ca', 'Event information', 'Is the Live Music Session suitable for first-year students?', 'guest');
