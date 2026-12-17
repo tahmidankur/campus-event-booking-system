@@ -11,6 +11,7 @@
 -- Importing again resets the database to this sample data.
 -- =============================================================
 
+DROP DATABASE IF EXISTS campus_events;
 CREATE DATABASE IF NOT EXISTS campus_events
   DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE campus_events;
