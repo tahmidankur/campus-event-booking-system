@@ -1,4 +1,5 @@
 # Local credentials and machine-specific configuration
+# (these may contain passwords, so they are never committed)
 .env
 .env.*
 !.env.example
