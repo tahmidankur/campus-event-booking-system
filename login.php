@@ -58,23 +58,48 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
-$pageTitle = 'Login';
+$pageTitle = 'Log in';
 include 'includes/header.php';
 ?>
-    <main id="main" class="centered-page">
-      <h1>Login</h1>
-      <p>Enter your university email and password.</p>
-      <section class="panel form-panel" aria-label="Login form">
-        <form method="post" action="login.php">
-          <label for="email">University email</label>
-          <input id="email" name="email" type="email" value="<?php echo htmlspecialchars($email); ?>" required />
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" required />
-          <label class="checkbox-label"><input type="checkbox" name="remember" <?php if (isset($_COOKIE['remember_email'])) echo 'checked'; ?> /> Remember my email</label>
-          <button type="submit">Login</button>
-          <p class="form-message" role="status"><?php echo htmlspecialchars($message); ?></p>
-        </form>
-        <a href="reset-password.php">Forgot your password?</a><p>New here? <a href="register.php">Create an account</a></p>
-      </section>
+    <main id="main">
+      <div class="auth">
+        <aside class="auth-art" aria-hidden="true">
+          <p class="display">See you there</p>
+          <ul>
+            <li><?php echo icon('ticket'); ?>Free places at every campus event</li>
+            <li><?php echo icon('calendar'); ?>All your bookings in one list</li>
+            <li><?php echo icon('star'); ?>Review the events you went to</li>
+          </ul>
+          <div class="band-stack">
+            <span class="band-violet"><span>Academic · Music · Social · Sport</span></span>
+            <span class="band-orange"><span>Free places · Campus Events</span></span>
+          </div>
+        </aside>
+        <section class="auth-form" aria-labelledby="login-title">
+          <h1 id="login-title">Log in</h1>
+          <p>Use your university email and password.</p>
+          <p class="form-message" role="status"><?php echo e($message); ?></p>
+          <form method="post" action="login.php" style="margin-top:22px">
+            <label for="email">University email</label>
+            <input id="email" name="email" type="email" autocomplete="email" value="<?php echo e($email); ?>" required />
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" autocomplete="current-password" required />
+              <button class="reveal" type="button" aria-label="Show password" aria-pressed="false" hidden><?php echo icon('eye', 'when-hidden') . icon('eye-off', 'when-shown'); ?></button>
+            </div>
+            <label class="checkbox-label"><input type="checkbox" name="remember" <?php if (isset($_COOKIE['remember_email'])) echo 'checked'; ?> /> Remember my email</label>
+            <button type="submit"><?php echo icon('arrow'); ?>Log in</button>
+          </form>
+          <div class="form-foot">
+            <a href="reset-password.php">Forgot your password?</a>
+            <p>New here? <a href="register.php">Create an account</a></p>
+          </div>
+          <div class="demo-accounts">
+            <strong>Test accounts</strong>
+            Student: <code>student@mytru.ca</code> / <code>Student@123</code><br />
+            Admin: <code>admin@tru.ca</code> / <code>Admin@123</code>
+          </div>
+        </section>
+      </div>
     </main>
 <?php include 'includes/footer.php'; ?>

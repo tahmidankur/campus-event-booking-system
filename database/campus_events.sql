@@ -78,6 +78,7 @@ CREATE TABLE events (
   event_date   DATE NOT NULL,
   event_time   TIME NOT NULL,
   capacity     INT NOT NULL,                   -- total places available
+  image        VARCHAR(255) NULL,              -- feature photo file, e.g. uploads/events/event_5.jpg
   created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   created_by   VARCHAR(150) NOT NULL,
   FOREIGN KEY (category_id) REFERENCES categories(id),
@@ -151,7 +152,7 @@ CREATE TABLE contact_messages (
 INSERT INTO users (full_name, email, password, student_id, department, role, created_by) VALUES
 ('Site Administrator', 'admin@tru.ca',
  '$2y$10$BLvFQbWQckAxBZeIhxe2w.EBRE0ToOJ35IWgkUX7sl8haK6c1vTze', NULL, 'Student Services', 'admin', 'system'),
-('Alex Morgan', 'student@mytru.ca',
+('Tahmid Ankur', 'student@mytru.ca',
  '$2y$10$84TgIZN1L0PWizIztUUqTem0r3ulg8sE.O5ge13DdDSTxspIeMHiK', '20261024', 'Computer Science', 'student', 'system');
 
 INSERT INTO admin_settings (setting_name, setting_value, created_by) VALUES
@@ -187,6 +188,18 @@ INSERT INTO events (title, description, category_id, venue_id, event_date, event
 ('Careers and Internships Fair',
  'Talk to employers offering internships and graduate roles. Bring a few copies of your CV.',
  1, 1, DATE_ADD(CURDATE(), INTERVAL 49 DAY), '11:00:00', 250, 'admin@tru.ca');
+
+-- Past (expired) events: dated before today, so they cannot be booked.
+INSERT INTO events (title, description, category_id, venue_id, event_date, event_time, capacity, created_by) VALUES
+('Welcome Week Orientation',
+ 'Campus tours, club stalls, and a welcome talk for new students.',
+ 3, 3, DATE_SUB(CURDATE(), INTERVAL 30 DAY), '10:00:00', 100, 'admin@tru.ca'),
+('Autumn Jazz Night',
+ 'An evening of jazz standards performed by the campus jazz ensemble.',
+ 2, 2, DATE_SUB(CURDATE(), INTERVAL 14 DAY), '19:00:00', 150, 'admin@tru.ca'),
+('Research Poster Showcase',
+ 'Final-year students presented their research posters and answered questions from staff and visitors.',
+ 1, 1, DATE_SUB(CURDATE(), INTERVAL 3 DAY), '13:00:00', 200, 'admin@tru.ca');
 
 INSERT INTO bookings (user_id, event_id, tickets, status, created_by) VALUES
 (2, 2, 2, 'Confirmed', 'student@mytru.ca'),

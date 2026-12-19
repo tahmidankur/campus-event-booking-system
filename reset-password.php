@@ -37,26 +37,41 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
-$pageTitle = 'Password Reset';
+$pageTitle = 'Reset password';
 include 'includes/header.php';
 ?>
-    <main id="main" class="centered-page">
-      <h1>Password Reset</h1>
-      <p>Confirm your university email and student ID, then choose a new password.</p>
-      <section class="panel form-panel" aria-label="Password Reset form">
-        <form method="post" action="reset-password.php">
-          <label for="email">University email</label>
-          <input id="email" name="email" type="email" required />
-          <label for="student_id">Student ID</label>
-          <input id="student_id" name="student_id" type="text" required />
-          <label for="password">New password</label>
-          <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required />
-          <label for="confirm_password">Confirm new password</label>
-          <input id="confirm_password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required />
-          <button type="submit">Reset password</button>
-          <p class="form-message" role="status"><?php echo htmlspecialchars($message); ?></p>
-        </form>
-        <a href="login.php">Back to login</a>
-      </section>
+    <main id="main">
+      <div class="auth">
+        <aside class="auth-art" aria-hidden="true">
+          <p class="display">Fresh start</p>
+          <p>Confirm your university email and student ID, then choose a new password. No email needed.</p>
+          <div class="band-stack">
+            <span class="band-violet"><span>Academic · Music · Social · Sport</span></span>
+            <span class="band-orange"><span>Free places · Campus Events</span></span>
+          </div>
+        </aside>
+        <section class="auth-form" aria-labelledby="reset-title">
+          <h1 id="reset-title">Reset password</h1>
+          <p>Confirm who you are, then choose a new password.</p>
+          <p class="form-message" role="status"><?php echo e($message); ?></p>
+          <form method="post" action="reset-password.php" style="margin-top:22px">
+            <label for="email">University email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+            <label for="student_id">Student ID</label>
+            <input id="student_id" name="student_id" type="text" required />
+            <label for="password">New password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required />
+              <button class="reveal" type="button" aria-label="Show password" aria-pressed="false" hidden><?php echo icon('eye', 'when-hidden') . icon('eye-off', 'when-shown'); ?></button>
+            </div>
+            <div class="strength" data-strength-for="password" data-strength-label="strength-label" hidden><i></i><i></i><i></i><i></i></div>
+            <p class="strength-label" id="strength-label" aria-live="polite"></p>
+            <label for="confirm_password">Confirm new password</label>
+            <input id="confirm_password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required />
+            <button type="submit"><?php echo icon('check'); ?>Reset password</button>
+          </form>
+          <div class="form-foot"><a href="login.php"><?php echo icon('back'); ?> Back to login</a></div>
+        </section>
+      </div>
     </main>
 <?php include 'includes/footer.php'; ?>

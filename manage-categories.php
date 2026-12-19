@@ -57,48 +57,54 @@ $sql = "SELECT categories.*,
 $categories = mysqli_query($conn, $sql);
 
 $pageTitle = 'Categories';
+$bodyClass = 'admin';
 include 'includes/header.php';
 ?>
     <main id="main">
       <?php include 'includes/admin-nav.php'; ?>
-      <h1>Categories</h1>
-      <p>Add or delete event categories. A category that is used by an event cannot be deleted.</p>
-      <p class="form-message" role="status"><?php echo htmlspecialchars($message); ?></p>
+      <div class="page-head">
+        <h1>Categories</h1>
+        <p class="lede">Each category has its own wristband colour. A category used by an event cannot be deleted.</p>
+      </div>
+      <p class="form-message page-message" role="status"><?php echo e($message); ?></p>
 
-      <!-- All categories from the categories table -->
-      <section class="panel">
+      <div class="admin-split">
+        <!-- All categories from the categories table -->
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Category</th><th>Events</th><th>Added by</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Category</th><th>Events</th><th>Added by</th><th><span class="sr-only">Actions</span></th></tr></thead>
             <tbody>
               <?php while ($category = mysqli_fetch_assoc($categories)): ?>
-                <tr>
-                  <td><?php echo htmlspecialchars($category['name']); ?></td>
+                <tr class="band-<?php echo categoryInk($category['name'], $category['id']); ?>">
+                  <td><span class="tag"><?php echo e($category['name']); ?></span></td>
                   <td><?php echo $category['event_count']; ?></td>
-                  <td><?php echo htmlspecialchars($category['created_by']); ?></td>
+                  <td class="muted"><?php echo e($category['created_by']); ?></td>
                   <td>
-                    <form method="post" action="manage-categories.php" data-confirm="Delete this category?">
-                      <input type="hidden" name="action" value="delete" />
-                      <input type="hidden" name="category_id" value="<?php echo $category['id']; ?>" />
-                      <button type="submit">Delete</button>
-                    </form>
+                    <div class="row-actions">
+                      <a href="events.php?category=<?php echo $category['id']; ?>" title="View events" aria-label="View <?php echo e($category['name']); ?> events"><?php echo icon('eye'); ?></a>
+                      <form method="post" action="manage-categories.php" data-confirm="The category “<?php echo e($category['name']); ?>” will be deleted." data-confirm-title="Delete this category?">
+                        <input type="hidden" name="action" value="delete" />
+                        <input type="hidden" name="category_id" value="<?php echo $category['id']; ?>" />
+                        <button type="submit" title="<?php echo $category['event_count'] > 0 ? 'In use by events, so it cannot be deleted' : 'Delete'; ?>" aria-label="Delete <?php echo e($category['name']); ?>" <?php if ($category['event_count'] > 0) echo 'disabled'; ?>><?php echo icon('trash'); ?></button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               <?php endwhile; ?>
             </tbody>
           </table>
         </div>
-      </section>
 
-      <!-- Form to add a category -->
-      <section class="panel form-panel">
-        <h2>Add a category</h2>
-        <form method="post" action="manage-categories.php">
-          <input type="hidden" name="action" value="add" />
-          <label for="name">Category name</label>
-          <input id="name" name="name" type="text" maxlength="50" required />
-          <button type="submit">Add category</button>
-        </form>
-      </section>
+        <!-- Form to add a category -->
+        <section class="form-panel">
+          <h2>Add a category</h2>
+          <form method="post" action="manage-categories.php">
+            <input type="hidden" name="action" value="add" />
+            <label for="name">Category name</label>
+            <input id="name" name="name" type="text" maxlength="50" placeholder="e.g. Arts" required />
+            <button type="submit"><?php echo icon('plus'); ?>Add category</button>
+          </form>
+        </section>
+      </div>
     </main>
 <?php include 'includes/footer.php'; ?>

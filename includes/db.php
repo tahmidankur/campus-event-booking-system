@@ -22,3 +22,6 @@ try {
 } catch (mysqli_sql_exception $error) {
     die('Could not connect to the database. Start MySQL in XAMPP and import database/campus_events.sql.');
 }
+
+// 4. Helper functions for printing pages (escaping, category colours, icons, barcodes).
+require_once __DIR__ . '/helpers.php';

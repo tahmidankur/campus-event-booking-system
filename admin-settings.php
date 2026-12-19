@@ -61,50 +61,53 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 $settings = mysqli_query($conn, "SELECT * FROM admin_settings ORDER BY setting_name");
 
 $pageTitle = 'Settings';
+$bodyClass = 'admin';
 include 'includes/header.php';
 ?>
     <main id="main">
       <?php include 'includes/admin-nav.php'; ?>
-      <h1>Settings</h1>
-      <p>Change the site settings. max_tickets_per_booking is the most places one booking may have (1 to 10).</p>
-      <p class="form-message" role="status"><?php echo htmlspecialchars($message); ?></p>
+      <div class="page-head">
+        <h1>Settings</h1>
+        <p class="lede">Site settings. <strong>max_tickets_per_booking</strong> is the most places one booking may have (1 to 10).</p>
+      </div>
+      <p class="form-message page-message" role="status"><?php echo e($message); ?></p>
 
-      <!-- All settings from the admin_settings table, each with its own small form -->
-      <section class="panel">
+      <div class="admin-split">
+        <!-- All settings from the admin_settings table, each with its own small form -->
         <div class="table-wrap">
           <table>
             <thead><tr><th>Setting</th><th>Value</th><th>Added by</th></tr></thead>
             <tbody>
               <?php while ($setting = mysqli_fetch_assoc($settings)): ?>
                 <tr>
-                  <td><?php echo htmlspecialchars($setting['setting_name']); ?></td>
+                  <td><code><?php echo e($setting['setting_name']); ?></code></td>
                   <td>
                     <form class="inline-form" method="post" action="admin-settings.php">
                       <input type="hidden" name="action" value="update" />
                       <input type="hidden" name="setting_id" value="<?php echo $setting['id']; ?>" />
-                      <input aria-label="Value of <?php echo htmlspecialchars($setting['setting_name']); ?>" name="setting_value" type="text" maxlength="255" value="<?php echo htmlspecialchars($setting['setting_value']); ?>" required />
-                      <button type="submit">Save</button>
+                      <input aria-label="Value of <?php echo e($setting['setting_name']); ?>" name="setting_value" type="text" maxlength="255" value="<?php echo e($setting['setting_value']); ?>" required />
+                      <button class="small" type="submit">Save</button>
                     </form>
                   </td>
-                  <td><?php echo htmlspecialchars($setting['created_by']); ?></td>
+                  <td class="muted"><?php echo e($setting['created_by']); ?></td>
                 </tr>
               <?php endwhile; ?>
             </tbody>
           </table>
         </div>
-      </section>
 
-      <!-- Form to add a new setting -->
-      <section class="panel form-panel">
-        <h2>Add a setting</h2>
-        <form method="post" action="admin-settings.php">
-          <input type="hidden" name="action" value="add" />
-          <label for="setting_name">Setting name</label>
-          <input id="setting_name" name="setting_name" type="text" maxlength="100" required />
-          <label for="new_value">Value</label>
-          <input id="new_value" name="setting_value" type="text" maxlength="255" required />
-          <button type="submit">Add setting</button>
-        </form>
-      </section>
+        <!-- Form to add a new setting -->
+        <section class="form-panel">
+          <h2>Add a setting</h2>
+          <form method="post" action="admin-settings.php">
+            <input type="hidden" name="action" value="add" />
+            <label for="setting_name">Setting name</label>
+            <input id="setting_name" name="setting_name" type="text" maxlength="100" placeholder="e.g. office_hours" required />
+            <label for="new_value">Value</label>
+            <input id="new_value" name="setting_value" type="text" maxlength="255" required />
+            <button type="submit"><?php echo icon('plus'); ?>Add setting</button>
+          </form>
+        </section>
+      </div>
     </main>
 <?php include 'includes/footer.php'; ?>

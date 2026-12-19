@@ -48,30 +48,56 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
-$pageTitle = 'Register';
+$pageTitle = 'Create account';
 include 'includes/header.php';
 ?>
-    <main id="main" class="centered-page">
-      <h1>Register</h1>
-      <p>Create a student account to book campus events.</p>
-      <section class="panel form-panel">
-        <form method="post" action="register.php">
-          <label for="full_name">Full name</label>
-          <input id="full_name" name="full_name" type="text" autocomplete="name" maxlength="100" value="<?php echo htmlspecialchars($fullName); ?>" required />
-          <label for="email">University email</label>
-          <input id="email" name="email" type="email" autocomplete="email" maxlength="150" value="<?php echo htmlspecialchars($email); ?>" required />
-          <label for="student_id">Student ID</label>
-          <input id="student_id" name="student_id" type="text" maxlength="20" value="<?php echo htmlspecialchars($studentId); ?>" required />
-          <label for="department">Department (optional)</label>
-          <input id="department" name="department" type="text" maxlength="100" value="<?php echo htmlspecialchars($department); ?>" />
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required />
-          <label for="confirm_password">Confirm password</label>
-          <input id="confirm_password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required />
-          <button type="submit">Create account</button>
-          <p class="form-message" role="status"><?php echo htmlspecialchars($message); ?></p>
-        </form>
-      </section>
-      <p>Already have an account? <a href="login.php">Log in</a>.</p>
+    <main id="main">
+      <div class="auth">
+        <aside class="auth-art" aria-hidden="true">
+          <p class="display">Join the crowd</p>
+          <p>One free account for every workshop, gig, social and match on campus.</p>
+          <ul>
+            <li><?php echo icon('check'); ?>Book places for you and your friends</li>
+            <li><?php echo icon('check'); ?>Cancel with one click</li>
+            <li><?php echo icon('check'); ?>Printable tickets with a barcode</li>
+          </ul>
+          <div class="band-stack">
+            <span class="band-violet"><span>Academic · Music · Social · Sport</span></span>
+            <span class="band-orange"><span>Free places · Campus Events</span></span>
+          </div>
+        </aside>
+        <section class="auth-form" aria-labelledby="register-title">
+          <h1 id="register-title">Create account</h1>
+          <p>Create a student account to book campus events.</p>
+          <p class="form-message" role="status"><?php echo e($message); ?></p>
+          <form method="post" action="register.php" style="margin-top:22px">
+            <label for="full_name">Full name</label>
+            <input id="full_name" name="full_name" type="text" autocomplete="name" maxlength="100" value="<?php echo e($fullName); ?>" required />
+            <label for="email">University email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="150" value="<?php echo e($email); ?>" required />
+            <div class="field-row">
+              <div>
+                <label for="student_id">Student ID</label>
+                <input id="student_id" name="student_id" type="text" maxlength="20" value="<?php echo e($studentId); ?>" required />
+              </div>
+              <div>
+                <label for="department">Department <span class="muted">(optional)</span></label>
+                <input id="department" name="department" type="text" maxlength="100" value="<?php echo e($department); ?>" />
+              </div>
+            </div>
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required />
+              <button class="reveal" type="button" aria-label="Show password" aria-pressed="false" hidden><?php echo icon('eye', 'when-hidden') . icon('eye-off', 'when-shown'); ?></button>
+            </div>
+            <div class="strength" data-strength-for="password" data-strength-label="strength-label" hidden><i></i><i></i><i></i><i></i></div>
+            <p class="strength-label" id="strength-label" aria-live="polite"></p>
+            <label for="confirm_password">Confirm password</label>
+            <input id="confirm_password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required />
+            <button type="submit"><?php echo icon('plus'); ?>Create account</button>
+          </form>
+          <div class="form-foot"><p>Already have an account? <a href="login.php">Log in</a></p></div>
+        </section>
+      </div>
     </main>
 <?php include 'includes/footer.php'; ?>

@@ -25,3 +25,6 @@ Thumbs.db
 /.vscode/
 *.swp
 *.swo
+
+# Design tooling workspace (screenshots, mock-ups)
+/.impeccable/

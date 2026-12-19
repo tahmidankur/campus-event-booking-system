@@ -60,51 +60,56 @@ $sql = "SELECT venues.*,
 $venues = mysqli_query($conn, $sql);
 
 $pageTitle = 'Venues';
+$bodyClass = 'admin';
 include 'includes/header.php';
 ?>
     <main id="main">
       <?php include 'includes/admin-nav.php'; ?>
-      <h1>Venues</h1>
-      <p>Add or delete campus venues. A venue that is used by an event cannot be deleted.</p>
-      <p class="form-message" role="status"><?php echo htmlspecialchars($message); ?></p>
+      <div class="page-head">
+        <h1>Venues</h1>
+        <p class="lede">Campus venues and how many people they hold. A venue used by an event cannot be deleted.</p>
+      </div>
+      <p class="form-message page-message" role="status"><?php echo e($message); ?></p>
 
-      <!-- All venues from the venues table -->
-      <section class="panel">
+      <div class="admin-split">
+        <!-- All venues from the venues table -->
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Venue</th><th>Capacity</th><th>Events</th><th>Added by</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Venue</th><th>Capacity</th><th>Events</th><th>Added by</th><th><span class="sr-only">Actions</span></th></tr></thead>
             <tbody>
               <?php while ($venue = mysqli_fetch_assoc($venues)): ?>
                 <tr>
-                  <td><?php echo htmlspecialchars($venue['name']); ?></td>
-                  <td><?php echo $venue['capacity']; ?></td>
+                  <td><strong><?php echo e($venue['name']); ?></strong></td>
+                  <td><?php echo number_format($venue['capacity']); ?></td>
                   <td><?php echo $venue['event_count']; ?></td>
-                  <td><?php echo htmlspecialchars($venue['created_by']); ?></td>
+                  <td class="muted"><?php echo e($venue['created_by']); ?></td>
                   <td>
-                    <form method="post" action="manage-venues.php" data-confirm="Delete this venue?">
-                      <input type="hidden" name="action" value="delete" />
-                      <input type="hidden" name="venue_id" value="<?php echo $venue['id']; ?>" />
-                      <button type="submit">Delete</button>
-                    </form>
+                    <div class="row-actions">
+                      <form method="post" action="manage-venues.php" data-confirm="The venue “<?php echo e($venue['name']); ?>” will be deleted." data-confirm-title="Delete this venue?">
+                        <input type="hidden" name="action" value="delete" />
+                        <input type="hidden" name="venue_id" value="<?php echo $venue['id']; ?>" />
+                        <button type="submit" title="<?php echo $venue['event_count'] > 0 ? 'In use by events, so it cannot be deleted' : 'Delete'; ?>" aria-label="Delete <?php echo e($venue['name']); ?>" <?php if ($venue['event_count'] > 0) echo 'disabled'; ?>><?php echo icon('trash'); ?></button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               <?php endwhile; ?>
             </tbody>
           </table>
         </div>
-      </section>
 
-      <!-- Form to add a venue -->
-      <section class="panel form-panel">
-        <h2>Add a venue</h2>
-        <form method="post" action="manage-venues.php">
-          <input type="hidden" name="action" value="add" />
-          <label for="name">Venue name</label>
-          <input id="name" name="name" type="text" maxlength="100" required />
-          <label for="capacity">Capacity</label>
-          <input id="capacity" name="capacity" type="number" min="1" max="100000" required />
-          <button type="submit">Add venue</button>
-        </form>
-      </section>
+        <!-- Form to add a venue -->
+        <section class="form-panel">
+          <h2>Add a venue</h2>
+          <form method="post" action="manage-venues.php">
+            <input type="hidden" name="action" value="add" />
+            <label for="name">Venue name</label>
+            <input id="name" name="name" type="text" maxlength="100" placeholder="e.g. Library Atrium" required />
+            <label for="capacity">Capacity</label>
+            <input id="capacity" name="capacity" type="number" min="1" max="100000" required />
+            <button type="submit"><?php echo icon('plus'); ?>Add venue</button>
+          </form>
+        </section>
+      </div>
     </main>
 <?php include 'includes/footer.php'; ?>

@@ -18,20 +18,23 @@ $event = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
 // 3. Save a new review when a logged-in user submits the review form.
 if ($event && $_SERVER['REQUEST_METHOD'] == 'POST' && isset($_SESSION['user_id'])) {
-    $rating = (int) $_POST['rating'];
-    $comment = trim($_POST['comment']);
+    $rating = (int) ($_POST['rating'] ?? 0);
+    $comment = trim($_POST['comment'] ?? '');
 
     if ($rating < 1 || $rating > 5 || $comment == '') {
-        $message = 'Please choose a rating from 1 to 5 and write a comment.';
+        $message = 'Please choose a rating from 1 to 5 stars and write a comment.';
     } else {
         $stmt = mysqli_prepare($conn, "INSERT INTO event_reviews (event_id, user_id, rating, comment, created_by) VALUES (?, ?, ?, ?, ?)");
         mysqli_stmt_bind_param($stmt, 'iiiss', $eventId, $_SESSION['user_id'], $rating, $comment, $_SESSION['user_email']);
         mysqli_stmt_execute($stmt);
 
         // Reload the page so refreshing the browser does not save the review twice.
-        header("Location: event-details.php?id=$eventId#reviews");
+        header("Location: event-details.php?id=$eventId&reviewed=1#reviews");
         exit;
     }
+}
+if (isset($_GET['reviewed'])) {
+    $message = 'Thanks! Your review has been posted.';
 }
 
 if ($event) {
@@ -41,84 +44,151 @@ if ($event) {
     mysqli_stmt_execute($stmt);
     $booked = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['booked'];
     $placesLeft = $event['capacity'] - $booked;
+    $isPast = $event['event_date'] < date('Y-m-d');
+    $canBook = $placesLeft > 0 && !$isPast;
 
-    // 5. Load the reviews for this event, newest first, with the reviewer's name.
+    // 5. Places the logged-in user has already booked for this event.
+    $myPlaces = 0;
+    if (isset($_SESSION['user_id'])) {
+        $stmt = mysqli_prepare($conn, "SELECT COALESCE(SUM(tickets), 0) AS mine FROM bookings WHERE event_id = ? AND user_id = ? AND status = 'Confirmed'");
+        mysqli_stmt_bind_param($stmt, 'ii', $eventId, $_SESSION['user_id']);
+        mysqli_stmt_execute($stmt);
+        $myPlaces = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['mine'];
+    }
+
+    // 6. Load the reviews for this event, newest first, with the reviewer's name.
     $stmt = mysqli_prepare($conn, "SELECT event_reviews.*, users.full_name
                                    FROM event_reviews
                                    JOIN users ON event_reviews.user_id = users.id
                                    WHERE event_reviews.event_id = ?
-                                   ORDER BY event_reviews.created_at DESC");
+                                   ORDER BY event_reviews.created_at DESC, event_reviews.id DESC");
     mysqli_stmt_bind_param($stmt, 'i', $eventId);
     mysqli_stmt_execute($stmt);
-    $reviews = mysqli_stmt_get_result($stmt);
+    $reviews = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
+
+    // Average star rating (shown only when there are reviews).
+    $average = 0;
+    if (count($reviews) > 0) {
+        $average = array_sum(array_column($reviews, 'rating')) / count($reviews);
+    }
+    $ink = categoryInk($event['category'], $event['category_id']);
 }
 
-$pageTitle = 'Event Details';
+$pageTitle = $event ? $event['title'] : 'Event not found';
 include 'includes/header.php';
 ?>
-    <main id="main" class="centered-page">
-      <h1>Event Details</h1>
+    <main id="main">
+      <a class="back-link" href="events.php"><?php echo icon('back'); ?>All events</a>
 
       <?php if (!$event): ?>
-        <section class="panel">
-          <h2>Event not found</h2>
-          <p>This event does not exist. Choose an event from the list.</p>
+        <section class="empty">
+          <?php echo icon('search'); ?>
+          <h1>Event not found</h1>
+          <p>This event does not exist or has been removed. Choose an event from the list.</p>
+          <a class="button" href="events.php">Browse events</a>
         </section>
       <?php else: ?>
-        <p>Explore the programme, venue, and booking information.</p>
-
-        <!-- Event information -->
-        <section class="panel">
-          <span class="status"><?php echo htmlspecialchars($event['category']); ?></span>
-          <h2><?php echo htmlspecialchars($event['title']); ?></h2>
-          <p><?php echo date('l j F Y', strtotime($event['event_date'])); ?> at <?php echo date('g:i A', strtotime($event['event_time'])); ?></p>
-          <p>Venue: <?php echo htmlspecialchars($event['venue']); ?></p>
-          <p><?php echo nl2br(htmlspecialchars($event['description'])); ?></p>
-          <p>Capacity: <?php echo $event['capacity']; ?> places · <strong><?php echo $placesLeft; ?> places left</strong>. Free admission.</p>
-          <?php if ($placesLeft > 0 && $event['event_date'] >= date('Y-m-d')): ?>
-            <a class="button" href="book-event.php?event=<?php echo $event['id']; ?>">Book this event</a>
-          <?php else: ?>
-            <p><strong>Booking is closed for this event.</strong></p>
+        <!-- The event header: title and date on the left, photo (or the category wristband) on the right -->
+        <section class="detail-hero band-<?php echo $ink; ?><?php echo $event['image'] ? ' has-photo' : ''; ?>">
+          <span class="card-band hero-band" aria-hidden="true"><span><?php echo e($event['category']); ?> · <?php echo eventNumber($event['id']); ?></span></span>
+          <div class="hero-text">
+            <p class="hero-top"><span class="cat-chip"><?php echo e($event['category']); ?></span><span class="soon"><?php echo relativeDay($event['event_date']); ?></span></p>
+            <h1><?php echo e($event['title']); ?></h1>
+            <p class="hero-meta">
+              <span><?php echo icon('calendar'); ?><?php echo date('l j F Y', strtotime($event['event_date'])); ?></span>
+              <span><?php echo icon('clock'); ?><?php echo date('g:i A', strtotime($event['event_time'])); ?></span>
+              <span><?php echo icon('pin'); ?><?php echo e($event['venue']); ?></span>
+            </p>
+          </div>
+          <?php if ($event['image']): ?>
+            <div class="hero-art">
+              <img src="<?php echo e($event['image']); ?>" alt="Feature photo for <?php echo e($event['title']); ?>" />
+            </div>
           <?php endif; ?>
         </section>
 
-        <!-- Reviews from the event_reviews table -->
-        <section class="panel" id="reviews">
-          <h2>Reviews</h2>
-          <?php if (mysqli_num_rows($reviews) == 0): ?>
-            <p>No reviews yet.</p>
-          <?php endif; ?>
-          <?php while ($review = mysqli_fetch_assoc($reviews)): ?>
-            <article class="review">
-              <p><strong><?php echo htmlspecialchars($review['full_name']); ?></strong>
-                <span aria-label="<?php echo $review['rating']; ?> out of 5 stars"><?php echo str_repeat('★', $review['rating']) . str_repeat('☆', 5 - $review['rating']); ?></span>
-                <small><?php echo date('j M Y', strtotime($review['created_at'])); ?></small></p>
-              <p><?php echo nl2br(htmlspecialchars($review['comment'])); ?></p>
-            </article>
-          <?php endwhile; ?>
+        <div class="detail-layout">
+          <div class="detail-body">
+            <h2 class="sr-only">About this event</h2>
+            <p class="lede"><?php echo nl2br(e($event['description'])); ?></p>
 
-          <?php if (isset($_SESSION['user_id'])): ?>
-            <h3>Leave a review</h3>
-            <form method="post" action="event-details.php?id=<?php echo $event['id']; ?>">
-              <label for="rating">Rating</label>
-              <select id="rating" name="rating" required>
-                <option value="5">5 - Excellent</option>
-                <option value="4">4 - Good</option>
-                <option value="3">3 - Average</option>
-                <option value="2">2 - Poor</option>
-                <option value="1">1 - Very poor</option>
-              </select>
-              <label for="comment">Comment</label>
-              <textarea id="comment" name="comment" rows="4" maxlength="500" required></textarea>
-              <button type="submit">Post review</button>
-              <p class="form-message" role="status"><?php echo htmlspecialchars($message); ?></p>
-            </form>
-          <?php else: ?>
-            <p><a href="login.php">Log in</a> to leave a review.</p>
-          <?php endif; ?>
-        </section>
+
+            <!-- Reviews from the event_reviews table -->
+            <section id="reviews" aria-labelledby="reviews-heading">
+              <div class="section-head"><h2 id="reviews-heading">Reviews</h2></div>
+              <?php if (count($reviews) > 0): ?>
+                <div class="rating-summary">
+                  <span class="score"><?php echo number_format($average, 1); ?></span>
+                  <div><?php echo stars($average); ?><p class="muted small" style="margin:4px 0 0"><?php echo count($reviews); ?> <?php echo count($reviews) == 1 ? 'review' : 'reviews'; ?></p></div>
+                </div>
+              <?php else: ?>
+                <p class="muted">No reviews yet. Be the first to share what you think.</p>
+              <?php endif; ?>
+
+              <?php foreach ($reviews as $review): ?>
+                <article class="review">
+                  <div class="review-head">
+                    <span class="avatar" aria-hidden="true"><?php echo e(initials($review['full_name'])); ?></span>
+                    <strong><?php echo e($review['full_name']); ?></strong>
+                    <?php echo stars($review['rating']); ?>
+                    <time datetime="<?php echo date('Y-m-d', strtotime($review['created_at'])); ?>"><?php echo date('j M Y', strtotime($review['created_at'])); ?></time>
+                  </div>
+                  <p><?php echo nl2br(e($review['comment'])); ?></p>
+                </article>
+              <?php endforeach; ?>
+
+              <?php if (isset($_SESSION['user_id'])): ?>
+                <form class="panel" style="margin-top:28px" method="post" action="event-details.php?id=<?php echo $event['id']; ?>#reviews">
+                  <h3>Leave a review</h3>
+                  <!-- Star rating: radio buttons drawn as stars (5 first, because the row is reversed in CSS) -->
+                  <fieldset class="star-wrap">
+                    <legend>Your rating</legend>
+                    <div class="star-input">
+                    <?php for ($i = 5; $i >= 1; $i--): ?>
+                      <input type="radio" id="rating-<?php echo $i; ?>" name="rating" value="<?php echo $i; ?>" <?php if ($i == 5) echo 'checked'; ?> required />
+                      <label for="rating-<?php echo $i; ?>"><?php echo icon('star'); ?><span class="sr-only"><?php echo $i; ?> star<?php if ($i > 1) echo 's'; ?></span></label>
+                    <?php endfor; ?>
+                    </div>
+                  </fieldset>
+                  <label for="comment">Comment</label>
+                  <textarea id="comment" name="comment" rows="4" maxlength="500" placeholder="What did you think?" required></textarea>
+                  <button type="submit"><?php echo icon('check'); ?>Post review</button>
+                  <p class="form-message" role="status"><?php echo e($message); ?></p>
+                </form>
+              <?php else: ?>
+                <p class="panel quiet" style="margin-top:28px"><a href="login.php">Log in</a> to leave a review.</p>
+              <?php endif; ?>
+            </section>
+          </div>
+
+          <!-- Booking box: places left, book button, calendar and share -->
+          <aside class="booking-card band-<?php echo $ink; ?>" aria-label="Booking">
+            <h2>Places</h2>
+            <p class="big-left"><?php echo max(0, $placesLeft); ?></p>
+            <p class="muted" style="margin:0">of <?php echo $event['capacity']; ?> places left · free admission</p>
+            <span class="meter large<?php if ($placesLeft <= 0) echo ' full'; ?>" style="--fill: <?php echo fillPercent($booked, $event['capacity']); ?>%"></span>
+            <p class="meter-label"><span><?php echo $booked; ?> booked</span><span><?php echo fillPercent($booked, $event['capacity']); ?>% full</span></p>
+
+            <?php if ($myPlaces > 0): ?>
+              <p class="you-booked"><?php echo icon('check'); ?>You have <?php echo $myPlaces; ?> <?php echo $myPlaces == 1 ? 'place' : 'places'; ?> booked.</p>
+            <?php endif; ?>
+
+            <?php if ($canBook): ?>
+              <a class="button" href="book-event.php?event=<?php echo $event['id']; ?>"><?php echo icon('ticket'); ?><?php echo $myPlaces > 0 ? 'Book more places' : 'Book a place'; ?></a>
+            <?php elseif ($isPast): ?>
+              <p class="closed">This event has ended. Booking is closed.</p>
+            <?php else: ?>
+              <p class="closed">This event is fully booked.</p>
+            <?php endif; ?>
+
+            <div class="extra">
+              <?php if (!$isPast): ?>
+                <a class="button ghost small" href="event-ics.php?id=<?php echo $event['id']; ?>"><?php echo icon('download'); ?>Add to calendar</a>
+              <?php endif; ?>
+              <button class="ghost small" type="button" data-copy-link hidden><?php echo icon('link'); ?>Copy link</button>
+            </div>
+          </aside>
+        </div>
       <?php endif; ?>
-
-      <a href="events.php">Back to all events</a>
     </main>
 <?php include 'includes/footer.php'; ?>

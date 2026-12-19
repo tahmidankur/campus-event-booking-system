@@ -1,15 +1,15 @@
 <?php
 // Administrator menu, shown at the top of every admin page.
 // $currentPage is set in includes/header.php and highlights the page being shown.
-// edit-event.php has no link of its own, so it highlights "Manage events".
+// edit-event.php has no link of its own, so it highlights "Events".
 ?>
-      <nav class="section-nav" aria-label="Administrator navigation">
-        <a href="admin.php" <?php if ($currentPage == 'admin.php') echo 'aria-current="page"'; ?>>Overview</a>
-        <a href="manage-events.php" <?php if ($currentPage == 'manage-events.php' || $currentPage == 'edit-event.php') echo 'aria-current="page"'; ?>>Manage events</a>
-        <a href="create-event.php" <?php if ($currentPage == 'create-event.php') echo 'aria-current="page"'; ?>>Create event</a>
-        <a href="manage-categories.php" <?php if ($currentPage == 'manage-categories.php') echo 'aria-current="page"'; ?>>Categories</a>
-        <a href="manage-venues.php" <?php if ($currentPage == 'manage-venues.php') echo 'aria-current="page"'; ?>>Venues</a>
-        <a href="admin-announcements.php" <?php if ($currentPage == 'admin-announcements.php') echo 'aria-current="page"'; ?>>Announcements</a>
-        <a href="admin-messages.php" <?php if ($currentPage == 'admin-messages.php') echo 'aria-current="page"'; ?>>Messages</a>
-        <a href="admin-settings.php" <?php if ($currentPage == 'admin-settings.php') echo 'aria-current="page"'; ?>>Settings</a>
+      <nav class="admin-nav" aria-label="Administrator navigation">
+        <a href="admin.php" <?php echo navCurrent('admin.php', $currentPage); ?>><?php echo icon('chart'); ?>Overview</a>
+        <a href="manage-events.php" <?php echo navCurrent(['manage-events.php', 'edit-event.php'], $currentPage); ?>><?php echo icon('calendar'); ?>Events</a>
+        <a href="create-event.php" <?php echo navCurrent('create-event.php', $currentPage); ?>><?php echo icon('plus'); ?>Create event</a>
+        <a href="manage-categories.php" <?php echo navCurrent('manage-categories.php', $currentPage); ?>><?php echo icon('tag'); ?>Categories</a>
+        <a href="manage-venues.php" <?php echo navCurrent('manage-venues.php', $currentPage); ?>><?php echo icon('building'); ?>Venues</a>
+        <a href="admin-announcements.php" <?php echo navCurrent('admin-announcements.php', $currentPage); ?>><?php echo icon('megaphone'); ?>Announcements</a>
+        <a href="admin-messages.php" <?php echo navCurrent('admin-messages.php', $currentPage); ?>><?php echo icon('mail'); ?>Messages</a>
+        <a href="admin-settings.php" <?php echo navCurrent('admin-settings.php', $currentPage); ?>><?php echo icon('settings'); ?>Settings</a>
       </nav>
