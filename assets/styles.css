@@ -122,7 +122,7 @@
 .band-orange { --band: #ff7a1a; --band-deep: #a34800; --on-band: #2a1400; }
 .band-teal   { --band: #00a99d; --band-deep: #00756d; --on-band: #00221f; }
 .band-lime   { --band: #6fbf2a; --band-deep: #3b7110; --on-band: #142600; }
-.band-pink   { --band: #ef4f91; --band-deep: #b01f5c; --on-band: #ffffff; }
+.band-pink   { --band: #ef4f91; --band-deep: #b01f5c; --on-band: #2a0716; }
 .band-sky    { --band: #2f9be8; --band-deep: #1264a3; --on-band: #04223a; }
 .band-amber  { --band: #f5b70a; --band-deep: #855e00; --on-band: #2b1d00; }
 /* Soft tints worked out from the band colour on the element itself. */

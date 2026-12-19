@@ -35,6 +35,7 @@ colors:
   on-band-lime: "#142600"
   band-pink: "#ef4f91"
   band-pink-deep: "#b01f5c"
+  on-band-pink: "#2a0716"
   band-sky: "#2f9be8"
   band-sky-deep: "#1264a3"
   on-band-sky: "#04223a"
@@ -241,7 +242,7 @@ Each band has a strip colour, a deep shade safe for text on white and band tints
 - **Tangerine** (band-orange, deep band-orange-deep, printed in on-band-orange).
 - **Lagoon Teal** (band-teal, deep band-teal-deep, printed in on-band-teal).
 - **Field Lime** (band-lime, deep band-lime-deep, printed in on-band-lime).
-- **Pop Pink** (band-pink, deep band-pink-deep). Its printed ink is not canonized here: the build prints white on it at 3.39:1, which fails AA. Use a dark printed ink that clears 4.5:1.
+- **Pop Pink** (band-pink, deep band-pink-deep). Its printed ink is on-band-pink (#2a0716), a dark ink chosen because white on this pink only reaches 3.39:1.
 - **Sky** (band-sky, deep band-sky-deep, printed in on-band-sky).
 - **Amber** (band-amber, deep band-amber-deep, printed in on-band-amber).
 
